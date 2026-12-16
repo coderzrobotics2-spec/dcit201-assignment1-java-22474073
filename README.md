@@ -32,7 +32,41 @@ Ama Mensah (024****567): GHS 5900.00
 Kofi Boateng (055****567): GHS 2000.00
 ```
 
+## Question 2: Inheritance(Transport Fares)
+
+### How to run
+```
+cd q2-inheritance
+javac *.java
+java VehicleTest
+```
+
+### Output
+```
+Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Circle
+Fare for 20 km: GHS 18.00
+
+Reg: GR-5678-24 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 42.00
+
+Reg: GR-9012-24 | Capacity: 50 | Company: VIP Jeoun
+Fare for 20 km: GHS 50.00
+
+Reg: GR-3456-24 | Capacity: 40 | Company: STC | Wi-Fi: Available
+Fare for 20 km: GHS 75.00
+```
+
 
 
 ### Answer
-The class does not have a setBalance method because the balance should only be modified through controlled operations such as deposits, withdrawals and transfers. It also does not have a getPin method because the PIN is sensitive information and should never be exposed to other classes. If the balance were public, other classes could change it directly, allowing unauthorized deposits, negative balances and bypassing transaction limits. Keeping these fields private protects the wallet's data and ensures that all transactions follow the validation rules defined in the class. This demonstrates the principle of encapsulation in Java.
+                  Vehicle
+                     |
+          +----------+----------+
+          |          |          |
+        Trotro      Taxi    IntercityBus
+                                |
+                              VipBus
+
+Compiler Error:
+'getRegistrationNumber()' cannot override 'getRegistrationNumber()' in 'Vehicle'; overridden method is final.
+Explanation: The error occurs because getRegistrationNumber() is declared with the final keyword in the parent class Vehicle, which prevents child classes such as Taxi from overriding it. This is a **compile-time error**, meaning the program will not build or run. The Vehicle class makes the method final because the registration number uniquely identifies a vehicle, and subclasses should not be allowed to change or misrepresent that identity. If Taxi could override the method, a vehicle could report a false registration number or create confusion by reporting another vehicle's identity.
