@@ -27,5 +27,5 @@ public class Taxi extends Vehicle {
                 (airConditioned ? "Yes" : "No");
     }
 
-   
+
 }
