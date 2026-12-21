@@ -70,3 +70,36 @@ Fare for 20 km: GHS 75.00
 Compiler Error:
 'getRegistrationNumber()' cannot override 'getRegistrationNumber()' in 'Vehicle'; overridden method is final.
 Explanation: The error occurs because getRegistrationNumber() is declared with the final keyword in the parent class Vehicle, which prevents child classes such as Taxi from overriding it. This is a **compile-time error**, meaning the program will not build or run. The Vehicle class makes the method final because the registration number uniquely identifies a vehicle, and subclasses should not be allowed to change or misrepresent that identity. If Taxi could override the method, a vehicle could report a false registration number or create confusion by reporting another vehicle's identity.
+
+
+## *Question 3: Polymorphism (Employee Payroll)*
+
+### *How to run*
+```bash
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### *Output*
+```text
+E001 | Ama Mensah | Salaried | GHS 3000.00
+H001 | Kofi Boateng | Hourly | GHS 1900.00
+C001 | Kwame Asante | Commission | GHS 2500.00
+I001 | Akosua Owusu | Intern | GHS 1200.00
+Total payroll: GHS 8600.0
+Default bonus: GHS 300.0
+Custom bonus (15%): GHS 450.0
+Ama Mensah is on a fixed amount.
+Kofi Boateng works 180.0 hours.
+Kwame Asante has made sales of GHS 10000.0.
+Akosua Owusu is on a fixed amount.
+```
+
+### *Answer*
+
+Compile-time polymorphism is demonstrated by the two calculateBonus() methods in the Payroll class. They have the same name but different parameters. The compiler decides which method to call based on the number and types of arguments supplied.
+
+Run-time polymorphism is demonstrated through method overriding in calculatePay() and getRole(). Java decides which version of an overridden method to execute at run time based on the actual object.
+
+Even though the array is declared as Employee[], it can store objects of subclasses such as HourlyEmployee, CommissionEmployee and Intern. When an overridden method is called, Java uses the actual object's class rather than just the variable's declared type. This allows each employee to display the correct role and calculate the correct pay.
