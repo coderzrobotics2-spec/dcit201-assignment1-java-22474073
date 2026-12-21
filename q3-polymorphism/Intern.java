@@ -13,5 +13,5 @@ public class Intern extends Employee {
         return "Intern";
     }
 
-    
+
 }
