@@ -103,3 +103,48 @@ Compile-time polymorphism is demonstrated by the two calculateBonus() methods in
 Run-time polymorphism is demonstrated through method overriding in calculatePay() and getRole(). Java decides which version of an overridden method to execute at run time based on the actual object.
 
 Even though the array is declared as Employee[], it can store objects of subclasses such as HourlyEmployee, CommissionEmployee and Intern. When an overridden method is called, Java uses the actual object's class rather than just the variable's declared type. This allows each employee to display the correct role and calculate the correct pay.
+
+
+## Question 4: Abstraction and Interfaces (Notification System)
+
+### How to run
+
+```bash
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Output
+
+```text
+Channel: SMS | Recipient: 0241234567 | Message: Hello! Your appointment is con... | Cost: GHS 0.05
+Channel: SMS | Recipient: 0551234567 | Message: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA... | Cost: GHS 0.15
+Channel: Email | Recipient: ama@example.com | Message: Your account registration was ... | Cost: GHS 0.00
+Channel: Push | Recipient: tok_12345678 | Message: You have received a new notifi... | Cost: GHS 0.00
+Failed to send SMS notification: Invalid recipient.
+Total cost: GHS 0.20
+SMS to 0241234567 is scheduled for 2026-12-30 09:00
+SMS to 0551234567 is scheduled for 2026-12-30 09:00
+Email to ama@example.com is scheduled for 2026-12-30 09:00
+```
+
+### Answer
+
+**Task 1: Abstract Class Error**
+
+Error:
+
+```text
+'Notification' is abstract; cannot be instantiated
+```
+
+This error occurs because Notification is declared as an abstract class. Java does not allow us to create an object directly from an abstract class because it contains abstract methods that have no implementation. These methods must be implemented by a concrete subclass before an object can be created. This causes a compile-time error, meaning the program cannot compile while that line remains in the code. However, Notification can still be used as a reference type, for example, `Notification n = new SmsNotification(...)`, because the actual object is created from a concrete subclass. The temporary instantiation line was removed after testing.
+
+**Task 2: Abstract Class and Interface**
+
+Notification is an abstract class because all notification types share common properties and behaviour. They all have a recipient, a message, a constructor and the send() method. Instead of repeating this code in every notification class, the abstract parent class provides it once. The subclasses then implement their own channel, recipient validation and cost methods.
+
+Schedulable is an interface because scheduling is not a feature that every notification type must have. SMS and Email notifications implement Schedulable because they can be scheduled, while PushNotification does not implement it. If scheduling were declared in Notification, PushNotification would be forced to implement a scheduling method even though it does not support that functionality.
+
+Another difference is that a Java class can extend only one class but can implement multiple interfaces. This means the notification classes can inherit their shared functionality from Notification while implementing additional interfaces when they need extra capabilities.
